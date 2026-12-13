@@ -1,7 +1,8 @@
 # Aplicación web del simulador Six-State QKD
 
 Interfaz React + Vite sobre el simulador original de `six_state/`, con una API FastAPI.
-El código original no se modifica.
+La capa web no cambia la lógica del protocolo; las correcciones al código original están en `CAMBIOS.md`.
+**Estado:** la API está escrita; la interfaz React todavía no existe (`frontend/src` pendiente).
 
 ## Requisitos
 
@@ -67,5 +68,5 @@ cd six_state; .venv\Scripts\python.exe __main__.py
 - Cualquier diferencia en la muestra aborta, aunque la cause solo el ruido del backend.
 - Superar la muestra no garantiza seguridad: Eve puede haber interceptado sin ser detectada.
 - La clave numérica se reutiliza cíclicamente sobre el mensaje, así que no es un *one-time pad* real.
-- Con mensajes muy cortos la muestra puede quedar vacía y el código falla con `division by zero`.
+- Con mensajes muy cortos la muestra puede quedar vacía; el código lo indica y no registra la ejecución.
 - El tiempo por qubit crece con el tamaño del backend: unos 0,03 s en 5 qubits y más de 1 s en 120 o más.
