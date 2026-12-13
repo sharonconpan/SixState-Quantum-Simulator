@@ -34,6 +34,8 @@ This implementation demonstrates:
 ---
 
 ## Installation and Usage
+> This fork can run on its own: see [CAMBIOS.md](CAMBIOS.md) (in Spanish) for setup, tests and changes to the original code.
+
 The implementation builds upon the **quantum-solver** library by Daniel Escanez-Exposito, available at [https://github.com/jdanielescanez/quantum-solver](https://github.com/jdanielescanez/quantum-solver).  
 
 To use this package:  

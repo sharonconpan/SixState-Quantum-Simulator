@@ -1,6 +1,7 @@
 # Author: Francesco Fiorini & Rostyslav Schiavini Yadzhak
 
 from execution.six_state_algorithm import SixStateAlgorithm
+from execution.storage import data_path
 import time
 import numpy as np
 from halo import Halo
@@ -73,7 +74,7 @@ class SixState:
       print('  Six-State simulation runned in', str(time_ms), 'ms')
 
       
-      df1 = pd.read_excel('data.xlsx')
+      df1 = pd.read_excel(data_path('data.xlsx'))
       df2 = pd.DataFrame(DATA)
       df1.replace('-', pd.NA, inplace=True)
       df2.replace('-', pd.NA, inplace=True)
@@ -81,9 +82,10 @@ class SixState:
       merged_df = df1.combine_first(df2)
       concat_row = merged_df.iloc[0].to_frame().T
 
-      final_df = pd.read_excel('final_data.xlsx')
-      file_concat = pd.concat([final_df, concat_row], axis=0)
-      file_concat.to_excel('final_data.xlsx', index=False)
+      history = data_path('final_data.xlsx')
+      if history.exists():
+        concat_row = pd.concat([pd.read_excel(history), concat_row], axis=0)
+      concat_row.to_excel(history, index=False)
 
 
     except Exception as exception:
