@@ -61,4 +61,4 @@ Coinciden: la muestra es la mitad de la clave filtrada y la base Y (`(Y+Z)/√2`
 - `final_data.xlsx` se reescribe entero en cada ejecución; si está abierto en Excel, el guardado falla.
 - Se conservan los `_init_.py`, `.pyc` y `Zone.Identifier` versionados del repositorio original.
 - `six_state/requirements.txt` está incompleto (faltan, por ejemplo, pandas y halo). Usar el de la raíz.
-- El frontend no tiene código todavía (`frontend/src` no existe).
+- La interfaz web (Etapa 2) no tiene pruebas automáticas; se comprobó a mano en el navegador (ver `LEEME.md`).
