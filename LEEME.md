@@ -2,7 +2,7 @@
 
 Interfaz React + Vite sobre el simulador original de `six_state/`, con una API FastAPI.
 La capa web no cambia la lógica del protocolo; las correcciones al código original están en `CAMBIOS.md`.
-**Estado:** la API está escrita; la interfaz React todavía no existe (`frontend/src` pendiente).
+La interfaz solo muestra lo que envía la API: configurar, seguir el protocolo qubit a qubit y comparar QBER y densidad estimada.
 
 ## Requisitos
 
