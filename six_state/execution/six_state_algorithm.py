@@ -110,6 +110,10 @@ class SixStateAlgorithm:
     for i in range(len(shared_key)):
       if(shared_key[i] != compare[i]):
         counter = counter + 1
+    # Mejora: con claves muy cortas la muestra queda vacía y no hay QBER que calcular
+    if len(shared_key) == 0:
+      raise ValueError('Muestra vacia: la clave filtrada tiene ' + str(len(bob.key)) +
+                       ' bit(s). Aumenta la longitud del mensaje.')
     DATA["Shared differences"] = str(counter)
     DATA["Shared key length"] = str(len(shared_key))
     DATA["Shared BER"] = str(counter/len(shared_key))
