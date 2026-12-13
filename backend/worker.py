@@ -186,6 +186,7 @@ def main():
         if not (RUNTIME_DIR / name).exists():
             shutil.copy(SIMULATOR_DIR / name, RUNTIME_DIR / name)
     os.chdir(RUNTIME_DIR)
+    os.environ["SIXSTATE_DATA_DIR"] = str(RUNTIME_DIR)  # que no escriba en six_state/
     sys.path.insert(0, str(SIMULATOR_DIR))
     warnings.filterwarnings("ignore")
 

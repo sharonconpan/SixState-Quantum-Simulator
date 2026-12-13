@@ -6,6 +6,7 @@
 from qiskit import QuantumCircuit
 from execution.classes.sender import Sender
 from execution.classes.receiver import Receiver
+from execution.storage import data_path
 from random import SystemRandom, randrange
 from alive_progress import alive_bar
 from halo import Halo
@@ -161,8 +162,7 @@ class SixStateAlgorithm:
         print('❌ Message not send')
         DATA['Result'] = 'Message not sent'
         df = pd.DataFrame(DATA)
-        filename = 'data.xlsx'
-        df.to_excel(filename, index=False)
+        df.to_excel(data_path('data.xlsx'), index=False)
       return False
 
     alice.generate_otp(n_bits)
@@ -194,8 +194,8 @@ class SixStateAlgorithm:
 
       print(DATA)
       df = pd.DataFrame(DATA)
-      filename = 'data.xlsx'
-      df.to_excel("data.xlsx")
+      # index=False: antes se creaba una columna "Unnamed: 0" en los Excel
+      df.to_excel(data_path('data.xlsx'), index=False)
       #df.to_csv("home/data.csv")
 
     return True
