@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend (FastAPI)",
+      "type": "process",
+      "command": "${workspaceFolder}/six_state/.venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "main:app", "--app-dir", "${workspaceFolder}/backend", "--port", "8000"],
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "app" }
+    },
+    {
+      "label": "Frontend (Vite)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "panel": "dedicated", "group": "app" }
+    },
+    {
+      "label": "Iniciar aplicacion",
+      "dependsOn": ["Backend (FastAPI)", "Frontend (Vite)"],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}
