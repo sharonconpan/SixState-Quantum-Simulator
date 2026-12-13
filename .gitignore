@@ -5,3 +5,4 @@ frontend/dist/
 backend/runtime/
 __pycache__/
 .venv/
+.pytest_cache/

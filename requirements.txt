@@ -1,0 +1,9 @@
+# Dependencias del simulador (probadas con Python 3.14.5 en Windows)
+qiskit==2.6.3
+qiskit-aer==0.18.4
+qiskit-ibm-runtime==0.52.1
+numpy==2.5.5
+pandas==3.1.2
+openpyxl
+halo==0.0.31
+alive-progress==3.3.0
