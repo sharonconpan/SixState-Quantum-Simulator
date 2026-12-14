@@ -110,7 +110,7 @@ El detalle está en [CAMBIOS.md](CAMBIOS.md) y [LEEME.md](LEEME.md).
 ## Requisitos previos
 
 - **Windows** con PowerShell (las instrucciones y `start.ps1` son para Windows).
-- **Python 3.12 o superior** (probado con 3.14.5). Con 3.11 o anterior la instalación falla. En 3.12 y 3.13 solo se comprobó que las dependencias se resuelven. Verifique con `python --version`.
+- **Python 3.12 o superior** (probado con 3.12.0 y 3.14.5; en 3.13 solo se comprobó que las dependencias se resuelven). Con 3.11 o anterior la instalación falla. Verifique con `python --version`.
 - **Git**.
 - **Node.js** `^20.19.0` o `>=22.12.0` (requisito de Vite; probado con 24.15.0) y **npm**. Solo se necesitan para la interfaz web.
 - Conexión a internet para instalar dependencias.
