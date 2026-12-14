@@ -24,7 +24,7 @@ export default function App() {
     <main>
       <h1>Simulador Six-State QKD</h1>
       {error && <p className="badge bad">✖ {error}</p>}
-      {!catalog && !error && <p>Cargando la lista de backends (tarda unos segundos)…</p>}
+      {!catalog && !error && <p>Cargando la lista de backends (el primer arranque puede tardar un minuto)…</p>}
       {catalog && <ConfigForm catalog={catalog} busy={busy} onStart={start} onCancel={simulation.cancel} />}
 
       {status !== 'idle' && (
