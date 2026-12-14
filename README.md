@@ -110,7 +110,7 @@ El detalle está en [CAMBIOS.md](CAMBIOS.md) y [LEEME.md](LEEME.md).
 ## Requisitos previos
 
 - **Windows** con PowerShell (las instrucciones y `start.ps1` son para Windows).
-- **Python 3.14** (probado con 3.14.5; otras versiones no se han verificado).
+- **Python 3.12 o superior** (probado con 3.14.5). Con 3.11 o anterior la instalación falla. En 3.12 y 3.13 solo se comprobó que las dependencias se resuelven. Verifique con `python --version`.
 - **Git**.
 - **Node.js** `^20.19.0` o `>=22.12.0` (requisito de Vite; probado con 24.15.0) y **npm**. Solo se necesitan para la interfaz web.
 - Conexión a internet para instalar dependencias.
@@ -198,9 +198,19 @@ Abra <http://localhost:5173>. Vite reenvía las rutas `/api` al puerto 8000.
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Inicia la API en el puerto 8000 y la interfaz en <http://localhost:5173>. `Ctrl+C` los detiene.
+Comprueba las dependencias, inicia la API en el puerto 8000 y, cuando responde, la interfaz en <http://localhost:5173>. Espere el mensaje `Abre http://localhost:5173`; la primera vez puede tardar un minuto. `Ctrl+C` detiene ambos.
 
 En VS Code, `Ctrl+Shift+B` ejecuta la tarea **Iniciar aplicacion**.
+
+### Problemas frecuentes
+
+| Síntoma | Solución |
+|---|---|
+| `No matching distribution found` al instalar | Python es anterior a 3.12. Instale una versión compatible, borre `six_state\.venv` y vuelva a crearlo |
+| «la ejecución de scripts está deshabilitada» (al activar el entorno o usar `npm`) | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` |
+| La página muestra «La API no responde» | Compruebe que el backend siga en ejecución y revise los errores de su terminal |
+| «El puerto 8000 esta ocupado» | Cierre la otra copia de la aplicación |
+| La instalación falla con rutas muy largas | Clone en una carpeta corta, por ejemplo `C:\proyectos` |
 
 ## Estructura del proyecto
 
@@ -251,7 +261,7 @@ SixState-Quantum-Simulator/
 
 ### Desde la interfaz web
 
-1. Inicie la aplicación con `start.ps1` y abra <http://localhost:5173>. La lista de backends tarda unos segundos en cargar.
+1. Inicie la aplicación con `start.ps1` y abra <http://localhost:5173>. La lista de backends tarda en cargar; si la API aún no responde, la página reintenta sola.
 2. Configure la longitud (por defecto 48), las repeticiones (1), el backend (Manila) y las densidades (0, 0,5 y 1).
 3. Pulse **Ejecutar**. Puede detener la ejecución con **Cancelar**.
 4. Siga el proceso del protocolo. En la tabla de qubits, el fondo azul marca bases coincidentes y el rojo un bit distinto; `·` indica que Eve no interceptó.

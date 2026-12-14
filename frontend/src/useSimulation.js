@@ -39,9 +39,11 @@ async function request(url, options) {
   const body = await response.json().catch(() => null)
   if (!response.ok) {
     const detail = body?.detail
-    throw new Error(typeof detail === 'string' ? detail
+    const error = new Error(typeof detail === 'string' ? detail
       : Array.isArray(detail) ? detail.map((d) => `${d.loc?.at(-1)}: ${d.msg}`).join('; ')
       : `La API no responde (${response.status}). ¿Está arrancado el backend?`)
+    error.status = response.status
+    throw error
   }
   return body
 }
@@ -50,7 +52,26 @@ export function useCatalog() {
   const [catalog, setCatalog] = useState(null)
   const [error, setError] = useState(null)
   useEffect(() => {
-    request('/api/backends').then(setCatalog).catch((e) => setError(e.message))
+    // En el primer arranque la API tarda bastante más que Vite: se reintenta hasta que responda.
+    let timer
+    let active = true
+    const load = () =>
+      request('/api/backends')
+        .then((data) => {
+          if (!active) return
+          setError(null)
+          setCatalog(data)
+        })
+        .catch((e) => {
+          if (!active) return
+          setError(`${e.message} Reintentando…`)
+          timer = setTimeout(load, 2000)
+        })
+    load()
+    return () => {
+      active = false
+      clearTimeout(timer)
+    }
   }, [])
   return { catalog, error }
 }
