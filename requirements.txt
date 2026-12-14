@@ -1,4 +1,7 @@
-# Dependencias del simulador (probadas con Python 3.14.5 en Windows)
+# Todas las dependencias de Python: simulador, API web y pruebas.
+# Probadas con Python 3.14.5 en Windows; requiere 3.12 o superior.
+
+# Simulador
 qiskit==2.6.3
 qiskit-aer==0.18.4
 qiskit-ibm-runtime==0.52.1
@@ -7,3 +10,10 @@ pandas==3.1.2
 openpyxl
 halo==0.0.31
 alive-progress==3.3.0
+
+# API web
+fastapi==0.168.0
+uvicorn==0.56.0
+
+# Pruebas
+pytest

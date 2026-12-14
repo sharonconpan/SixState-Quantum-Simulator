@@ -6,26 +6,12 @@ La interfaz solo muestra lo que envía la API: configurar, seguir el protocolo q
 
 ## Requisitos
 
-- Python 3.14 (probado con 3.14.5)
+- Python 3.12 o superior (probado con 3.14.5)
 - Node.js 20.19 o superior (probado con 24.15) y npm
 
-## Instalación desde cero (PowerShell, en la raíz del proyecto)
+## Instalar y ejecutar (PowerShell, en la raíz del proyecto)
 
-Si `six_state\.venv` ya existe, sáltate la primera orden.
-
-```powershell
-python -m venv six_state\.venv
-```
-
-```powershell
-six_state\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-```
-
-```powershell
-npm install --prefix frontend
-```
-
-## Ejecutar
+Un solo comando crea el entorno, instala lo que falte y arranca la aplicación:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start.ps1

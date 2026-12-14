@@ -1,3 +1,0 @@
-# Para ejecutar las pruebas
--r requirements.txt
-pytest

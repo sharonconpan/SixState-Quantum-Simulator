@@ -110,7 +110,7 @@ El detalle está en [CAMBIOS.md](CAMBIOS.md) y [LEEME.md](LEEME.md).
 ## Requisitos previos
 
 - **Windows** con PowerShell (las instrucciones y `start.ps1` son para Windows).
-- **Python 3.12 o superior** (probado con 3.14.5). Con 3.11 o anterior la instalación falla. En 3.12 y 3.13 solo se comprobó que las dependencias se resuelven. Verifique con `python --version`.
+- **Python 3.12 o superior** (probado con 3.12.0 y 3.14.5; en 3.13 solo se comprobó que las dependencias se resuelven). Con 3.11 o anterior la instalación falla. Verifique con `python --version`.
 - **Git**.
 - **Node.js** `^20.19.0` o `>=22.12.0` (requisito de Vite; probado con 24.15.0) y **npm**. Solo se necesitan para la interfaz web.
 - Conexión a internet para instalar dependencias.
@@ -124,13 +124,30 @@ git clone https://github.com/sharonconpan/SixState-Quantum-Simulator.git
 cd SixState-Quantum-Simulator
 ```
 
-**2. Crear y activar el entorno virtual**
+**2. Instalar todo y arrancar**
 
-Debe estar en `six_state\.venv`, porque `start.ps1` y la tarea de VS Code lo buscan ahí.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+```
+
+Es el único comando necesario. La primera vez:
+
+1. crea el entorno virtual en `six_state\.venv`;
+2. instala las dependencias de Python desde `requirements.txt`;
+3. instala las dependencias del frontend con `npm`;
+4. inicia la API y la interfaz.
+
+Tarda varios minutos. Cuando aparezca `Abre http://localhost:5173`, abra <http://localhost:5173>. En las siguientes ejecuciones solo se instala lo que falte.
+
+`requirements.txt` es el único archivo de dependencias de Python (simulador, API y pruebas).
+
+### Instalación manual (opcional)
 
 ```powershell
 python -m venv six_state\.venv
 six_state\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+npm install --prefix frontend
 ```
 
 Si PowerShell bloquea la activación, ejecute antes:
@@ -139,31 +156,9 @@ Si PowerShell bloquea la activación, ejecute antes:
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 ```
 
-**3. Instalar las dependencias de Python**
-
-```powershell
-python -m pip install -r requirements.txt
-python -m pip install -r backend\requirements.txt
-python -m pip install -r requirements-dev.txt
-```
-
-| Archivo | Contenido |
-|---|---|
-| `requirements.txt` | Simulador y consola |
-| `backend\requirements.txt` | API web (necesario para el backend) |
-| `requirements-dev.txt` | `requirements.txt` más pytest |
-
-No use `six_state\requirements.txt`: está incompleto.
-
-**4. Configurar el frontend**
-
-```powershell
-npm install --prefix frontend
-```
-
 ## Ejecución
 
-Todos los comandos se ejecutan desde la **raíz del repositorio**, con el entorno virtual activado.
+`start.ps1` es la forma recomendada. Para ejecutar cada parte por separado, hágalo desde la **raíz del repositorio**, después de la primera instalación y con el entorno activado (`six_state\.venv\Scripts\Activate.ps1`).
 
 ### Consola
 
@@ -198,7 +193,7 @@ Abra <http://localhost:5173>. Vite reenvía las rutas `/api` al puerto 8000.
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Comprueba las dependencias, inicia la API en el puerto 8000 y, cuando responde, la interfaz en <http://localhost:5173>. Espere el mensaje `Abre http://localhost:5173`; la primera vez puede tardar un minuto. `Ctrl+C` detiene ambos.
+Instala lo que falte, inicia la API en el puerto 8000 y, cuando responde, la interfaz en <http://localhost:5173>. Espere el mensaje `Abre http://localhost:5173`; la primera vez puede tardar un minuto. `Ctrl+C` detiene ambos.
 
 En VS Code, `Ctrl+Shift+B` ejecuta la tarea **Iniciar aplicacion**.
 
@@ -206,7 +201,7 @@ En VS Code, `Ctrl+Shift+B` ejecuta la tarea **Iniciar aplicacion**.
 
 | Síntoma | Solución |
 |---|---|
-| `No matching distribution found` al instalar | Python es anterior a 3.12. Instale una versión compatible, borre `six_state\.venv` y vuelva a crearlo |
+| `No matching distribution found` al instalar | Python es anterior a 3.12. Instale una versión compatible y vuelva a ejecutar `start.ps1` |
 | «la ejecución de scripts está deshabilitada» (al activar el entorno o usar `npm`) | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned` |
 | La página muestra «La API no responde» | Compruebe que el backend siga en ejecución y revise los errores de su terminal |
 | «El puerto 8000 esta ocupado» | Cierre la otra copia de la aplicación |
@@ -224,12 +219,10 @@ SixState-Quantum-Simulator/
 │   │   ├── storage.py              # Rutas de los Excel (añadido)
 │   │   └── classes/                # Participante, emisor (Alice) y receptor (Eve, Bob)
 │   ├── data.xlsx                   # Última ejecución
-│   ├── final_data.xlsx             # Historial acumulado
-│   └── requirements.txt            # Lista incompleta; no usar
+│   └── final_data.xlsx             # Historial acumulado
 ├── backend/                        # API web (añadida)
 │   ├── main.py                     # Endpoints FastAPI
-│   ├── worker.py                   # Proceso que ejecuta cada simulación
-│   └── requirements.txt
+│   └── worker.py                   # Proceso que ejecuta cada simulación
 ├── frontend/                       # Interfaz React + Vite (añadida)
 │   ├── index.html
 │   ├── vite.config.js              # Puerto 5173 y proxy hacia la API
@@ -246,9 +239,8 @@ SixState-Quantum-Simulator/
 │           └── QberChart.jsx       # Gráfico del QBER
 ├── tests/                          # Pruebas con pytest (añadidas)
 ├── .vscode/tasks.json              # Tareas de arranque
-├── requirements.txt
-├── requirements-dev.txt
-├── start.ps1                       # Arranca API e interfaz
+├── requirements.txt                # Todas las dependencias de Python
+├── start.ps1                       # Instala lo que falte y arranca todo
 ├── CAMBIOS.md                      # Cambios sobre el original
 ├── LEEME.md                        # Notas de la aplicación web
 ├── LICENSE
@@ -320,10 +312,10 @@ En el Excel, la columna `Result` indica `Secure`, `Message not sent` o `Differen
 
 ## Pruebas
 
-Desde la raíz, con `requirements-dev.txt` instalado:
+Desde la raíz, después de la primera instalación:
 
 ```powershell
-python -m pytest tests
+six_state\.venv\Scripts\python.exe -m pytest tests
 ```
 
 Son 6 pruebas y tardan unos 5 minutos. Escriben en una carpeta temporal. Validan:

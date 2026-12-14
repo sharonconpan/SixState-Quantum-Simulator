@@ -1,10 +1,38 @@
-# Arranca el backend (FastAPI, con .venv) y el frontend (Vite).
+# Prepara lo que falte (entorno virtual y dependencias) y arranca la API y la interfaz.
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$python = Join-Path $root 'six_state\.venv\Scripts\python.exe'
-if (-not (Test-Path $python)) { throw "No existe $python. Sigue los pasos de instalacion del README.md." }
-& $python -c "from importlib.util import find_spec as f; import sys; sys.exit(any(f(m) is None for m in ['qiskit','qiskit_aer','qiskit_ibm_runtime','numpy','pandas','openpyxl','halo','alive_progress','fastapi','uvicorn']))"
-if ($LASTEXITCODE -ne 0) { throw "Faltan dependencias de Python. Ejecuta: six_state\.venv\Scripts\python.exe -m pip install -r requirements.txt -r backend\requirements.txt" }
+$venv = Join-Path $root 'six_state\.venv'
+$python = Join-Path $venv 'Scripts\python.exe'
+$versionOk = 'import sys; sys.exit(sys.version_info < (3, 12))'
+
+# Ejecuta un programa en silencio y dice si termino bien.
+function Test-Program($program, [string[]]$arguments) {
+    try { & $program @arguments *> $null; return $LASTEXITCODE -eq 0 } catch { return $false }
+}
+
+# 1. Entorno virtual: se crea si no existe o si no funciona (por ejemplo, copiado de otro equipo).
+if (-not ((Test-Path $python) -and (Test-Program $python '-c', $versionOk))) {
+    $base = $null
+    foreach ($candidate in @(@('python'), @('py', '-3.14'), @('py', '-3.13'), @('py', '-3.12'))) {
+        $options = @($candidate | Select-Object -Skip 1)
+        if (Test-Program $candidate[0] ($options + '-c' + $versionOk)) { $base = $candidate; break }
+    }
+    if (-not $base) { throw "Se necesita Python 3.12 o superior. Instalalo desde python.org (marca 'Add python.exe to PATH') y abre una terminal nueva." }
+    Write-Host 'Creando el entorno virtual...'
+    $options = @($base | Select-Object -Skip 1)
+    & $base[0] @options -m venv --clear $venv
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo crear el entorno virtual en $venv." }
+}
+
+# 2. Dependencias de Python: solo se instalan si falta alguna.
+$check = "from importlib.util import find_spec as f; import sys; sys.exit(any(f(m) is None for m in ['qiskit','qiskit_aer','qiskit_ibm_runtime','numpy','pandas','openpyxl','halo','alive_progress','fastapi','uvicorn']))"
+if (-not (Test-Program $python '-c', $check)) {
+    Write-Host 'Instalando las dependencias de Python (la primera vez tarda varios minutos)...'
+    & $python -m pip install -r (Join-Path $root 'requirements.txt')
+    if ($LASTEXITCODE -ne 0) { throw "Fallo la instalacion de las dependencias de Python. Revisa el error de arriba." }
+}
+
+# 3. Frontend
 if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { throw "No se encuentra npm. Instala Node.js 20.19 o superior y abre una terminal nueva." }
 if (-not (Test-Path (Join-Path $root 'frontend\node_modules\vite'))) {
     npm install --prefix "$root\frontend"

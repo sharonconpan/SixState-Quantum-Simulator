@@ -10,7 +10,7 @@ python -m venv six_state\.venv
 ```
 
 ```powershell
-six_state\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+six_state\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ```powershell
@@ -33,7 +33,7 @@ Probado con Python 3.14.5 en Windows. Las pruebas tardan unos 4 minutos.
 | `data.xlsx` añadía una columna `Unnamed: 0` | Se guarda sin índice (la columna antigua permanece en el historial) |
 | Muestra vacía: `division by zero` | Mensaje explicativo; sigue sin registrarse la ejecución |
 | Entradas no válidas en consola | Se vuelven a pedir |
-| Sin lista de dependencias ni `__init__.py` | `requirements.txt`, `requirements-dev.txt`, `__init__.py` |
+| Sin lista de dependencias ni `__init__.py` | `requirements.txt`, `__init__.py` |
 
 No se cambiaron las operaciones cuánticas, el protocolo, el QBER ni la estimación de `p`.
 Los diccionarios globales `DATA` se revisaron y se dejaron igual: cada ejecución
@@ -60,5 +60,4 @@ Coinciden: la muestra es la mitad de la clave filtrada y la base Y (`(Y+Z)/√2`
 - En el Excel las listas se guardan como texto (`np.int32(1)`), con un máximo de 32767 caracteres por celda.
 - `final_data.xlsx` se reescribe entero en cada ejecución; si está abierto en Excel, el guardado falla.
 - Se conservan los `_init_.py`, `.pyc` y `Zone.Identifier` versionados del repositorio original.
-- `six_state/requirements.txt` está incompleto (faltan, por ejemplo, pandas y halo). Usar el de la raíz.
 - La interfaz web (Etapa 2) no tiene pruebas automáticas; se comprobó a mano en el navegador (ver `LEEME.md`).
